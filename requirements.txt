@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+psycopg2
+Pillow
+imagehash
+tqdm
+python-dotenv
+watchdog
+schedule

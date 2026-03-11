@@ -1,0 +1,51 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Storage Analyzer</h1>
+    <p>Visual breakdown of your storage consumption and scanned areas.</p>
+</div>
+
+<div class="storage-grid">
+    <div class="storage-widget glass-panel">
+        <h3>System Disk Usage</h3>
+        <div class="disk-usage-container">
+            <div class="disk-text">
+                <h2 id="disk-percent">0%</h2>
+                <p>Used</p>
+            </div>
+            <div class="progress-bar-bg massive">
+                <div class="progress-bar-fill blue" id="disk-bar" style="width: 0%;"></div>
+            </div>
+            <div class="disk-stats">
+                <span id="disk-free">Free: 0 GB</span>
+                <span id="disk-total">Total: 0 GB</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="storage-widget glass-panel chart-container">
+        <h3>Scanned File Types</h3>
+        <canvas id="fileTypeChart"></canvas>
+    </div>
+
+    <div class="storage-widget glass-panel span-2">
+        <h3>Top 10 Largest Files (Scanned)</h3>
+        <div class="table-responsive">
+            <table class="data-table" id="largest-files-table">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Path</th>
+                        <th>Type</th>
+                        <th>Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

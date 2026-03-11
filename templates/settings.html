@@ -1,0 +1,50 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Scan Files</h1>
+    <p>Select directories to scan for duplicate files.</p>
+</div>
+
+<div class="settings-grid">
+    <div class="settings-card glass-panel">
+        <h3><i class="fa-solid fa-folder-tree"></i> Target Directories</h3>
+        <p class="text-muted">Enter absolute paths to scan, one per line.</p>
+        
+        <textarea id="scan-paths" rows="5" placeholder="e.g., C:\Users\Documents&#10;/Users/username/Downloads"></textarea>
+        
+        <div class="scan-actions mt-4">
+            <button id="btn-start-scan" class="btn btn-primary btn-lg w-100">
+                <i class="fa-solid fa-radar"></i> Start Deep Scan
+            </button>
+        </div>
+    </div>
+    
+    <div class="settings-card glass-panel">
+        <h3><i class="fa-solid fa-filter"></i> Scan Filters</h3>
+        
+        <div class="form-group mt-3">
+            <label>Exclude Directories (Comma separated)</label>
+            <input type="text" id="exclude-dirs" value=".git, node_modules, venv, .recycle_bin" class="form-control">
+        </div>
+        
+        <div class="form-group mt-3">
+            <label>Minimum File Size to Check</label>
+            <select class="form-control" id="min-size">
+                <option value="0">Any size (Slowest)</option>
+                <option value="1024">1 KB</option>
+                <option value="1048576" selected>1 MB (Recommended)</option>
+                <option value="10485760">10 MB</option>
+            </select>
+        </div>
+        
+        <div class="form-group mt-4">
+            <label class="custom-checkbox">
+                <input type="checkbox" id="check-images" checked>
+                <span class="checkmark"></span>
+                Perform Deep Image Similarity Check
+            </label>
+        </div>
+    </div>
+</div>
+{% endblock %}

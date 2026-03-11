@@ -1,0 +1,94 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Dashboard Overview</h1>
+    <p>Monitor your storage health and active scans.</p>
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card glass-panel">
+        <div class="metric-icon blue">
+            <i class="fa-solid fa-file"></i>
+        </div>
+        <div class="metric-info">
+            <h3>Files Scanned</h3>
+            <h2 id="total-scanned">0</h2>
+        </div>
+    </div>
+    
+    <div class="metric-card glass-panel">
+        <div class="metric-icon red">
+            <i class="fa-solid fa-copy"></i>
+        </div>
+        <div class="metric-info">
+            <h3>Duplicates Found</h3>
+            <h2 id="total-duplicates">0</h2>
+        </div>
+    </div>
+    
+    <div class="metric-card glass-panel">
+        <div class="metric-icon yellow">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <div class="metric-info">
+            <h3>Space Wasted</h3>
+            <h2 id="space-wasted">0 B</h2>
+        </div>
+    </div>
+    
+    <div class="metric-card glass-panel">
+        <div class="metric-icon green">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div class="metric-info">
+            <h3>Space Recovered</h3>
+            <h2 id="space-recovered">0 B</h2>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-widgets">
+    <div class="widget glass-panel span-2">
+        <h3>Recent Scan Activity</h3>
+        <div class="scan-progress-container" id="active-scan-widget" style="display: none;">
+            <p id="scan-status-text">Scanning: Finding files...</p>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="scan-progress-bar" style="width: 0%;"></div>
+            </div>
+            <p class="scan-stats"><span id="files-processed">0</span> files processed</p>
+        </div>
+        <div id="no-scan-message">
+            <p>No active scans. <a href="/scan-files">Start a new scan</a></p>
+        </div>
+    </div>
+    
+    <div class="widget glass-panel">
+        <h3>Quick Actions</h3>
+        <div class="action-buttons">
+            <a href="/scan-files" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start Quick Scan</a>
+            <a href="/duplicates-view" class="btn btn-secondary"><i class="fa-solid fa-broom"></i> Clean Duplicates</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Fetch storage analysis for dashboard metrics
+        fetch('/api/storage-analysis')
+            .then(res => res.json())
+            .then(data => {
+                if(data.total_scanned_files) {
+                    document.getElementById('total-scanned').innerText = data.total_scanned_files.toLocaleString();
+                }
+                
+                if(data.total_wasted_space) {
+                    document.getElementById('space-wasted').innerText = formatBytes(data.total_wasted_space);
+                }
+            })
+            .catch(err => console.error(err));
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Duplicate Files</h1>
+    <p>Review and safely remove duplicate files. Files deleted here are moved to a local `.recycle_bin`.</p>
+</div>
+
+<div class="actions-bar glass-panel">
+    <div class="bulk-actions">
+        <button id="btn-auto-select" class="btn btn-secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Select Oldest</button>
+        <button id="btn-delete-selected" class="btn btn-danger" disabled><i class="fa-solid fa-trash-can"></i> Recycle Selected</button>
+    </div>
+    <div class="filter-actions">
+        <!-- Future advanced filters go here -->
+    </div>
+</div>
+
+<div id="loading-spinner" class="spinner-container">
+    <div class="loader"></div>
+    <p>Loading duplicate groups...</p>
+</div>
+
+<div id="duplicates-container" class="duplicates-list">
+    <!-- Duplicate groups will be populated here by JS -->
+</div>
+
+<!-- Template for a single group -->
+<template id="duplicate-group-template">
+    <div class="duplicate-group glass-panel">
+        <div class="group-header">
+            <h3><i class="fa-solid fa-layer-group"></i> Group #<span class="group-id"></span></h3>
+            <span class="group-meta"><span class="file-count">0</span> files &bull; Wasted: <span class="wasted-size">0 B</span></span>
+        </div>
+        <div class="group-files">
+            <!-- Files go here -->
+        </div>
+    </div>
+</template>
+
+<!-- Template for a single file row -->
+<template id="duplicate-file-template">
+    <div class="file-row">
+        <label class="custom-checkbox">
+            <input type="checkbox" class="file-checkbox">
+            <span class="checkmark"></span>
+        </label>
+        <div class="file-icon">
+            <i class="fa-solid fa-file"></i>
+        </div>
+        <div class="file-details">
+            <div class="file-name" title="">filename.ext</div>
+            <div class="file-path">/path/to/file</div>
+        </div>
+        <div class="file-size-badge">0 B</div>
+        <div class="file-badge original-badge" style="display: none;">Keep</div>
+    </div>
+</template>
+{% endblock %}

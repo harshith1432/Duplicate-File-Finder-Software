@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.recycle_bin/
+docs/screenshots/
+*.db
+.vscode/
+.idea/
+venv/
+env/
+instance/
+.DS_Store
