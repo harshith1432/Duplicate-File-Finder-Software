@@ -2,7 +2,7 @@
 __pycache__/
 *.pyc
 .recycle_bin/
-docs/screenshots/
+# docs/screenshots/ (Removed to allow images on GitHub README)
 *.db
 .vscode/
 .idea/
