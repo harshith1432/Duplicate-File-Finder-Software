@@ -1,5 +1,7 @@
 # 🚀 Smart Duplicate File Manager
 
+[![CI](https://github.com/harshith1432/Duplicate-File-Finder-Software/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Duplicate-File-Finder-Software/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 A premium, desktop-style web application built with **Flask (Python)** and **PostgreSQL** to intelligently detect, manage, and safely remove duplicate files from your computer. Featuring a modern glassmorphism design and deep-scan algorithms.
 
 ---
